@@ -1,11 +1,5 @@
--- Create types table
-CREATE TABLE types (
-  type_id SERIAL PRIMARY KEY,
-  type VARCHAR NOT NULL
-);
+ALTER TABLE properties
+ALTER COLUMN atomic_mass TYPE DECIMAL;
 
--- Insert types
-INSERT INTO types(type) VALUES ('metal'), ('nonmetal'), ('metalloid');
-
--- Add type_id column to properties
-ALTER TABLE properties ADD COLUMN type_id INT;
+UPDATE properties
+SET atomic_mass = TRIM(TRAILING '0' FROM atomic_mass::TEXT)::DECIMAL;
